@@ -4,6 +4,7 @@ VALUES
     ('John Cena', 'john.cena@example.com'),
     ('Sarah Ndlovu', 'sarah.ndlovu@example.com'),
     ('Peter Parker', 'peter.parker@example.com');
+    ('Reece James', 'reece.james@example.com');
 
 -- Sample recipients
 INSERT INTO recipients (customer_id, full_name, account_number)
@@ -12,7 +13,7 @@ VALUES
     (1, 'David Genaro', '100000002'),
     (2, 'Bob Marley', '200000001'),
     (2, 'Estevao Willian', '200000002'),
-    (3, 'Tendai Ndoro', '300000001');
+    (3, 'Tendai Ndoro', '300000001'),
     (3, 'James Bond', '300000002');
 
 -- Sample transfers
