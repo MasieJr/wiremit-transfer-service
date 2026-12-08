@@ -15,7 +15,10 @@ CREATE TABLE recipients (
     CONSTRAINT fk_recipient_customer
         FOREIGN KEY (customer_id)
         REFERENCES customers(id)
-        ON DELETE RESTRICT
+        ON DELETE RESTRICT,
+
+    CONSTRAINT uq_recipient_customer_id
+        UNIQUE (customer_id, id)
 );
 
 CREATE TABLE transfers (
@@ -30,21 +33,23 @@ CREATE TABLE transfers (
 
     CONSTRAINT fk_transfer_customer
         FOREIGN KEY (customer_id)
-        REFERENCES customers(id),
+        REFERENCES customers(id)
+        ON DELETE RESTRICT,
 
     CONSTRAINT fk_transfer_recipient
-        FOREIGN KEY (recipient_id)
-        REFERENCES recipients(id),
+        FOREIGN KEY (customer_id, recipient_id)
+        REFERENCES recipients(customer_id, id)
+        ON DELETE RESTRICT,
 
     CONSTRAINT chk_transfer_amount
         CHECK (amount BETWEEN 10.00 AND 1000.00),
 
     CONSTRAINT chk_transfer_fee
-        CHECK (fee >= 2.00), --minimum fee
+        CHECK (fee = GREATEST(2.00, ROUND(amount * 0.03, 2))),
 
     CONSTRAINT chk_transfer_total
         CHECK (total = amount + fee),
 
     CONSTRAINT chk_transfer_status
-        CHECK (status IN ('PENDING', 'PAID', 'FAILED', 'CANCELLED')) 
+        CHECK (status IN ('PENDING', 'PAID', 'FAILED', 'CANCELLED'))
 );
