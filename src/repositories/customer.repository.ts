@@ -13,12 +13,12 @@ export async function findTransfersByCustomerId(
     `;
   values.push(customerId);
 
-  if (status !== undefined || status !== null) {
-    sqlQuery += "/n WHERE status = $2";
+  if (status !== null) {
+    sqlQuery += "\n AND status = $2";
     values.push(status);
   }
 
-  sqlQuery += "/n ORDER BY created_at DESC;";
+  sqlQuery += "\n ORDER BY created_at DESC;";
   try {
     const { rows } = await pool.query(sqlQuery, values);
     return rows;
