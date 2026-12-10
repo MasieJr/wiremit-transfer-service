@@ -9,6 +9,7 @@ import {
 } from "../repositories/customer.repository.js";
 import { calculateTransferAmounts } from "../utils/transfer-calculator.js";
 import {
+  cancelTransferById,
   createNewTransfer,
   getTransferById,
 } from "../repositories/transfer.repository.js";
@@ -85,5 +86,39 @@ export async function getTransfer(req: Request, res: Response): Promise<void> {
   } catch (error) {
     console.error("Failed to get transfer:", error);
     res.status(500).json({ message: "Failed to fetch transfer" });
+  }
+}
+
+export async function cancelTransfer(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  const result = GetTransferSchema.safeParse({
+    transferId: Number(req.params.id),
+  });
+  if (!result.success) {
+    res
+      .status(400)
+      .json({ message: "Invalid transfer Id", errors: result.error.issues });
+    return;
+  }
+  const { transferId } = result.data;
+  try {
+    const transfer = await cancelTransferById(transferId);
+    if (transfer == null) {
+      const transferById = await getTransferById(transferId);
+      if (transferById == null) {
+        res.status(404).json({ message: "Transfer not found" });
+      } else if (transferById.status !== "PENDING") {
+        res.status(409).json({ message: "Transfer is not PENDING" });
+      }
+      return;
+    }
+    res.status(200).json({ data: transfer });
+  } catch (error) {
+    console.error("Failed to cancel transfer:", error);
+    res.status(500).json({
+      message: "Failed to cancel transfer",
+    });
   }
 }

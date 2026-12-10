@@ -38,3 +38,21 @@ export async function getTransferById(transferId: number) {
     throw err;
   }
 }
+
+export async function cancelTransferById(transferId: number) {
+  const sqlQuery = `
+SET status = 'CANCELLED'
+WHERE id = $1
+AND status = 'PENDING'
+RETURNING *;
+`;
+  const values = [transferId];
+
+  try {
+    const { rows } = await pool.query(sqlQuery, values);
+    return rows[0] ?? null;
+  } catch (err) {
+    console.error("Database query failed:", err);
+    throw err;
+  }
+}
