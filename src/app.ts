@@ -1,6 +1,7 @@
 import express from "express";
 import { checkDatabaseConnection } from "./config/database.js";
 import CustomerRoutes from "./routes/customer.routes.js";
+import TransferRoutes from "./routes/transfer.routes.js";
 
 const app = express();
 
@@ -28,5 +29,5 @@ app.get("/health", async (_req, res) => {
 app.use("/customers", CustomerRoutes);
 
 // Transfer routes
-
+app.use("/transfers", TransferRoutes);
 export default app;

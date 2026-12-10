@@ -1,0 +1,55 @@
+import type { Request, Response } from "express";
+import { CreateTransferSchema } from "../schemas/transfer.schema.js";
+import {
+  findCustomerById,
+  findRecipientForCustomerById,
+} from "../repositories/customer.repository.js";
+import { calculateTransferAmounts } from "../utils/transfer-calculator.js";
+import { createNewTransfer } from "../repositories/transfer.repository.js";
+
+// POST /transfers
+export async function createTransfer(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  const result = CreateTransferSchema.safeParse(req.body);
+  if (!result.success) {
+    res.status(400).json({
+      message: "invalid tranfer details",
+      errors: result.error.issues,
+    });
+    return;
+  }
+  const { customerId, recipientId, amount } = result.data;
+  try {
+    const customer = await findCustomerById(customerId);
+    if (customer == null) {
+      res.status(404).json({ message: "Customer not found" });
+      return;
+    }
+    const recipient = await findRecipientForCustomerById(
+      recipientId,
+      customerId,
+    );
+    if (recipient == null) {
+      res
+        .status(404)
+        .json({ message: "Recipient not found for for this customer" });
+      return;
+    }
+    const values = calculateTransferAmounts(amount);
+    const results = await createNewTransfer(
+      customerId,
+      recipientId,
+      values.amount,
+      values.fee,
+      values.total,
+    );
+    res.status(201).json({ data: results });
+  } catch (error) {
+    console.error("Failed to create transfer:", error);
+    res.status(500).json({
+      message: "Failed to create transfer",
+    });
+  }
+}
