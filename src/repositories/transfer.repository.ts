@@ -22,3 +22,19 @@ export async function createNewTransfer(
     throw err;
   }
 }
+
+export async function getTransferById(transferId: number) {
+  const sqlQuery = `
+  SELECT *
+  FROM transfers 
+  WHERE id = $1;
+  `;
+  const values = [transferId];
+  try {
+    const { rows } = await pool.query(sqlQuery, values);
+    return rows[0] ?? null;
+  } catch (err) {
+    console.error("Database query failed:", err);
+    throw err;
+  }
+}
