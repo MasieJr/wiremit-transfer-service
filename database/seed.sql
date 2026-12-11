@@ -3,7 +3,7 @@ INSERT INTO customers (full_name, email)
 VALUES
     ('John Cena', 'john.cena@example.com'),
     ('Sarah Ndlovu', 'sarah.ndlovu@example.com'),
-    ('Peter Parker', 'peter.parker@example.com');
+    ('Peter Parker', 'peter.parker@example.com'),
     ('Reece James', 'reece.james@example.com');
 
 -- Sample recipients
