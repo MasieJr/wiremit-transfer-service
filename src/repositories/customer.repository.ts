@@ -13,7 +13,7 @@ export async function findTransfersByCustomerId(
     `;
   values.push(customerId);
 
-  if (status !== null) {
+  if (status !== undefined) {
     sqlQuery += "\n AND status = $2";
     values.push(status);
   }
