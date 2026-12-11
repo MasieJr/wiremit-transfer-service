@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import { checkDatabaseConnection } from "./config/database.js";
 import CustomerRoutes from "./routes/customer.routes.js";
 import TransferRoutes from "./routes/transfer.routes.js";
@@ -6,6 +7,11 @@ import TransferRoutes from "./routes/transfer.routes.js";
 const app = express();
 
 app.use(express.json());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+  }),
+);
 
 app.get("/health", async (_req, res) => {
   try {
