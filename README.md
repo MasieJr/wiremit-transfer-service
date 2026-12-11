@@ -123,3 +123,10 @@ The API is available at `http://localhost:3000` when running locally.
   `GET`                   `/customers/:id/transfers`   Lists a customer's
                                                        transfers.
   ----------------------------------------------------------------------------
+
+  ### What I would do Next with more Time ###
+  * authentication 
+  * Add remove recipients
+  * Improve Testing against Database(Has isssues where testing passed but had an typo on the sql which would have caused database error)
+  * Improve Web App, (Would create a dedicated mobile app )
+
