@@ -1,9 +1,9 @@
 ## Main Focus
-I chose to spend most of my time on the backend, input validation, and data integrity so the stored transfer data remains as accurate and reliable as possible.
+I chose to spend most of my time on the backend, particularly input validation, business logic and data integrity.
 
-For Areas where I have less experience, such as Docker. I kept them basic and functional within my working knowledge and internet docs.
+I wanted to ensure that incoming data was properly validated before reaching the database, and that important business rules were enforced at both the application and database levels.
 
-The UI is very simple just to demonstrate the api
+I prioritised building a reliable API with clear separation of responsibilities, parameterised queries and automated tests. I also implemented a basic frontend and Docker setup to demonstrate how the service could be used and deployed.
 
 ## Prerequisites
 
@@ -56,7 +56,7 @@ Build the TypeScript backend:
 npm run build
 ```
 
-The GitHub Actions workflow in `.github/workflows/ci.yml` installs
+The GitHub Actions workflow in `.github/workflows/ci.yaml` installs
 dependencies, runs the tests, and builds the TypeScript project on
 pushes and pull requests.
 
