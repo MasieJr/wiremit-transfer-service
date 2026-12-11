@@ -41,13 +41,13 @@ export async function getTransferById(transferId: number) {
 
 export async function cancelTransferById(transferId: number) {
   const sqlQuery = `
-SET status = 'CANCELLED'
-WHERE id = $1
-AND status = 'PENDING'
-RETURNING *;
-`;
+  UPDATE transfers
+  SET status = 'CANCELLED'
+  WHERE id = $1
+  AND status = 'PENDING'
+  RETURNING *;
+  `;
   const values = [transferId];
-
   try {
     const { rows } = await pool.query(sqlQuery, values);
     return rows[0] ?? null;
