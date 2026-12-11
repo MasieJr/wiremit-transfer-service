@@ -3,6 +3,8 @@ I chose to spend most of my time on the backend, input validation, and data inte
 
 For Areas where I have less experience, such as Docker. I kept them basic and functional within my working knowledge and internet docs.
 
+The UI is very simple just to demonstrate the api
+
 ## Prerequisites
 
 Install the following before running the project:
